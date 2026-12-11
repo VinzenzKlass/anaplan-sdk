@@ -8,7 +8,7 @@ resolution-markers = [
 
 [[package]]
 name = "anaplan-sdk"
-version = "0.5.23"
+version = "0.5.24"
 source = { editable = "." }
 dependencies = [
     { name = "httpx2" },
