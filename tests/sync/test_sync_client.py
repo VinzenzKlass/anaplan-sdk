@@ -100,6 +100,13 @@ def test_list_processes(client: Client) -> None:
     assert len(processes) > 0
 
 
+def test_get_process_details(client: Client) -> None:
+    details = client.get_process_details(test_action)
+    assert isinstance(details, models.ProcessDetails)
+    assert isinstance(details.name, str) and len(details.name) > 0
+    assert all(isinstance(action, models.Action) for action in details.actions)
+
+
 def test_list_imports(client: Client) -> None:
     imports = client.get_imports()
     assert isinstance(imports, list)

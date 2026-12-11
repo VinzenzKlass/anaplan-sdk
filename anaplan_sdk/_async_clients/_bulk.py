@@ -21,6 +21,7 @@ from anaplan_sdk.models import (
     ModelDeletionResult,
     ModelWithTransactionInfo,
     Process,
+    ProcessDetails,
     Task,
     TaskStatus,
     TaskSummary,
@@ -391,6 +392,15 @@ class AsyncClient:
             f"{self._url}/processes", "processes", params=sort_params(sort_by, descending)
         )
         return [Process.model_validate(e) for e in res]
+
+    async def get_process_details(self, process_id: int) -> ProcessDetails:
+        """
+        Retrieves the metadata and ordered list of actions for the specified Process.
+        :param process_id: The identifier of the Process to retrieve.
+        :return: The Process metadata including its ordered actions.
+        """
+        res = await self._http.get(f"{self._url}/processes/{process_id}")
+        return ProcessDetails.model_validate(res["processMetadata"])
 
     async def get_imports(self, sort_by: SortBy = None, descending: bool = False) -> list[Import]:
         """
