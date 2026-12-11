@@ -102,6 +102,13 @@ async def test_list_processes(client: AsyncClient) -> None:
     assert len(processes) > 0
 
 
+async def test_get_process_details(client: AsyncClient) -> None:
+    details = await client.get_process_details(test_action)
+    assert isinstance(details, models.ProcessDetails)
+    assert isinstance(details.name, str) and len(details.name) > 0
+    assert all(isinstance(action, models.Action) for action in details.actions)
+
+
 async def test_list_imports(client: AsyncClient) -> None:
     imports = await client.get_imports()
     assert isinstance(imports, list)

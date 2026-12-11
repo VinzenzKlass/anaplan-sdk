@@ -120,6 +120,13 @@ class Process(AnaplanModel):
     name: str = Field(description="The name of this process.")
 
 
+class ProcessDetails(AnaplanModel):
+    name: str = Field(description="The name of this process.")
+    actions: list[Action] = Field(
+        [], description="The ordered list of actions configured in this process."
+    )
+
+
 class Import(AnaplanModel):
     id: int = Field(description="The unique identifier of this import.")
     name: str = Field(description="The name of this import.")

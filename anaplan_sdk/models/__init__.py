@@ -13,6 +13,7 @@ from ._bulk import (
     ModelDeletionResult,
     ModelWithTransactionInfo,
     Process,
+    ProcessDetails,
     Workspace,
 )
 from ._task import (
@@ -70,6 +71,7 @@ __all__ = [
     "Import",
     "Export",
     "Process",
+    "ProcessDetails",
     "Module",
     "LineItem",
     "Task",
